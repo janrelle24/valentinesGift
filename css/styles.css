@@ -7,7 +7,8 @@
 
 body{
     height:100vh;
-    background: linear-gradient(135deg,#fbc2eb,#a6c1ee);
+    /*background: linear-gradient(135deg,#fbc2eb,#a6c1ee);*/
+    background: #000;
     display:flex;
     align-items:center;
     justify-content:center;
@@ -127,4 +128,66 @@ body{
         transform: translateY(-700px) scale(1.5);
         opacity:0;
     }
+}
+
+.love-btn{
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg,#ff5e78,#ff7eb3);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    display: none;   /* hidden by default */
+    animation: pop 0.6s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.love-btn:hover{
+    transform: scale(1.05);
+}
+
+/* Button animation */
+@keyframes pop{
+    0%{ transform: scale(0); opacity:0; }
+    100%{ transform: scale(1); opacity:1; }
+}
+/*hidden portrait design*/
+.portrait-msg {
+    display: none;
+    margin-top: 20px;
+    width: 100vh;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 15px;
+    border-radius: 15px;
+    /*background: rgba(255, 255, 255, 0.05);*/
+    backdrop-filter: blur(10px);
+    text-align: justify;
+    font-size: 14px;
+    line-height: 1.4;
+    /*color: #fff;*/
+    animation: fadeIn 1s ease forwards;
+}
+
+/* Portrait text effect over background */
+.portrait-msg p {
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: justify;
+    -webkit-background-size: cover;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background: url("../image/JanrelleGradPic.jpg") no-repeat center;
+    background-attachment: fixed;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: rgb(225, 225, 255, 0);
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
 }

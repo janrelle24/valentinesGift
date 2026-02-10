@@ -1,5 +1,7 @@
 const envelope = document.getElementById("envelope");
 const textElement = document.getElementById("typedText");
+const loveBtn = document.getElementById("loveBtn");
+const portraitMsg = document.getElementById("portraitMsg");
 
 const message = "Happy Valentine's Day lablab! 💕 ";
 
@@ -22,6 +24,10 @@ function typeText(){
         textElement.innerHTML += message.charAt(index);
         index++;
         setTimeout(typeText, 40); // typing speed
+    }else{
+        setTimeout(() => {
+            loveBtn.style.display = "inline-block";
+        }, 500);
     }
 }
 
@@ -44,3 +50,12 @@ function createHeart(){
 
 /* Heart spawn interval */
 setInterval(createHeart, 500);
+
+/* Button click action */
+loveBtn.addEventListener("click", () => {
+    const envelopeContainer = document.getElementById("envelopeContainer");
+    envelopeContainer.style.display = "none";
+
+    // Optionally hide the button
+    portraitMsg.style.display = "block";
+});

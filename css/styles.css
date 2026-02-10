@@ -1,0 +1,130 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(135deg,#fbc2eb,#a6c1ee);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* Envelope Container */
+.envelope{
+    position: relative;
+    width: 320px;
+    height: 220px;
+    cursor: pointer;
+}
+
+/* Envelope Body */
+.envelope-body{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:160px;
+    background:#ff7eb3;
+    border-radius:0 0 15px 15px;
+    z-index:2;
+}
+
+/* Envelope Flap */
+.envelope-flap{
+    position:absolute;
+    top:0;
+    width:0;
+    height:0;
+    border-left:160px solid transparent;
+    border-right:160px solid transparent;
+    border-bottom:130px solid #ff5e78;
+    transform-origin: top;
+    transition: 0.8s ease;
+    z-index:3;
+}
+
+/* Card Inside */
+.card{
+    position:absolute;
+    bottom:20px;
+    left:50%;
+    transform: translateX(-50%);
+    width:280px;
+    height:205px;
+    background:white;
+    border-radius:15px;
+    padding:15px;
+    text-align:center;
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+    transition: 0.8s ease;
+    z-index:1;
+}
+
+.card h2{
+    color:#ff5e78;
+    margin-bottom:20px;
+}
+
+.card p{
+    font-size:14px;
+    color:#555;
+    line-height:1.5;
+}
+
+.card .from{
+    margin-top:15px;
+    font-size:13px;
+    color:#888;
+}
+
+/* Hover Animation */
+.envelope:hover .envelope-flap{
+    transform: rotateX(180deg);
+}
+
+.envelope:hover .card{
+    bottom:90px;
+}
+
+/* Decorative Hearts */
+.heart{
+    position:absolute;
+    color:#ff5e78;
+    font-size:18px;
+}
+
+.h1{ top:20px; left:20px;}
+.h2{ top:50px; right:30px;}
+.h3{ bottom:10px; left:50px;}
+
+.envelope.open .envelope-flap{
+    transform: rotateX(180deg);
+}
+
+.envelope.open .card{
+    bottom:90px;
+}
+
+/* Floating hearts */
+.floating-heart{
+    position: fixed;
+    font-size: 18px;
+    animation: floatUp 6s linear forwards;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+@keyframes floatUp{
+    0%{
+        transform: translateY(0) scale(1);
+        opacity:0;
+    }
+    20%{ opacity:1; }
+    100%{
+        transform: translateY(-700px) scale(1.5);
+        opacity:0;
+    }
+}

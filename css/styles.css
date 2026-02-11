@@ -157,18 +157,18 @@ body{
 .portrait-msg {
     display: none;
     margin-top: 20px;
-    width: 100vh;
+    position: fixed;
+    width: 100vw;
     height: 100vh;
     overflow-y: auto;
     padding: 15px;
     border-radius: 15px;
-    /*background: rgba(255, 255, 255, 0.05);*/
     backdrop-filter: blur(10px);
     text-align: justify;
     font-size: 14px;
     line-height: 1.4;
-    /*color: #fff;*/
     animation: fadeIn 1s ease forwards;
+    z-index: 9999;
 }
 
 /* Portrait text effect over background */
@@ -179,8 +179,8 @@ body{
     -webkit-background-size: cover;
     background-size: cover;
     background-repeat: no-repeat;
-    background-position: center;
-    background: url("../image/JanrelleGradPic.jpg") no-repeat center;
+    background-position: center center;
+    background: url("../image/preciousPhoto.jpg") no-repeat center;
     background-attachment: fixed;
     -webkit-background-clip: text;
     -webkit-text-fill-color: rgb(225, 225, 255, 0);
@@ -190,4 +190,121 @@ body{
 @keyframes fadeIn {
     0% { opacity: 0; transform: translateY(10px); }
     100% { opacity: 1; transform: translateY(0); }
+}
+
+
+/*  Small phones (≤ 480px) */
+@media (max-width: 480px){
+    .envelope{
+        width: 260px;
+        height: 190px;
+    }
+
+    .envelope-body{
+        height: 135px;
+    }
+
+    .envelope-flap{
+        border-left:130px solid transparent;
+        border-right:130px solid transparent;
+        border-bottom:110px solid #ff5e78;
+    }
+
+    .card{
+        width:230px;
+        height:180px;
+        padding:12px;
+    }
+
+    .card h2{
+        font-size:16px;
+        margin-bottom:12px;
+    }
+
+    .card p{
+        font-size:12px;
+    }
+
+    .love-btn{
+        font-size:12px;
+        padding:8px 16px;
+    }
+
+    .portrait-msg{
+        width:100vw;
+        max-height:100vh;
+        padding:12px;
+        position: fixed;
+    }
+}
+
+/*Tablets portrait (≤ 768px) */
+
+@media (max-width: 768px){
+    .envelope{
+        width: 300px;
+        height: 210px;
+    }
+
+    .envelope-body{
+        height: 150px;
+    }
+
+    .envelope-flap{
+        border-left:150px solid transparent;
+        border-right:150px solid transparent;
+        border-bottom:125px solid #ff5e78;
+    }
+
+    .card{
+        width:260px;
+        height:195px;
+    }
+
+    .portrait-msg{
+        width:100vw;
+        max-height:100vh;
+        position: fixed;
+    }
+}
+
+
+/* iPad Air / 834px */
+@media (max-width: 834px){
+    .envelope{
+        width: 320px;
+        height: 220px;
+    }
+
+    .card{
+        width:280px;
+        height:205px;
+    }
+
+    .portrait-msg{
+        width:100vw;
+        max-height:100vh;
+        position: fixed;
+    }
+}
+
+
+/* Tablets landscape / small laptops (≤ 1024px) */
+
+@media (max-width: 1024px){
+    .portrait-msg{
+        width:100vw;
+        max-height:100vh;
+        position: fixed;
+    }
+}
+
+
+/*Large screens (≤ 1140px) */
+@media (max-width: 1140px){
+    .portrait-msg{
+        width:100vw;
+        max-height:100vh;
+        position: fixed;
+    }
 }
